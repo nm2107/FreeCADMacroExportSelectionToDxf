@@ -16,6 +16,19 @@ from PySide.QtCore import *
 from os import path
 
 
+def getBlankTemplateFilePath() -> str:
+    resourceDir = FreeCAD.getResourceDir()
+
+    # before FC 1.1
+    filePath = resourceDir + 'Mod/TechDraw/Templates/A4_Portrait_blank.svg'
+
+    # from FC 1.1
+    if (not path.isfile(filePath)):
+        filePath = resourceDir + 'Mod/TechDraw/Templates/ISO/A4_Portrait_blank.svg'
+
+    return filePath
+
+
 def removeViewPageFromDoc(view: FreeCAD.DocumentObject) -> None:
     inList = view.InList
 
@@ -47,7 +60,7 @@ def createObjectsView(document: FreeCAD.Document, objects: list) -> FreeCAD.Docu
 
     page = document.addObject('TechDraw::DrawPage', 'DxfPage')
     template = document.addObject('TechDraw::DrawSVGTemplate', 'Template')
-    template.Template = FreeCAD.getResourceDir() + 'Mod/TechDraw/Templates/A4_Portrait_blank.svg'
+    template.Template = getBlankTemplateFilePath()
     page.Template = template
 
     # Toggle the visibility of the page to prevent the Page Select dialog to
